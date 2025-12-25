@@ -1,0 +1,124 @@
+#include <iostream>
+using namespace std;
+
+float calculateBMI(float weight, float heightMeters);
+string getCategory(float bmi, int age, string gender);
+void displayAll(float bmiList[], string categoryList[], int ageList[], string genderList[], int count);
+
+int main() {
+    const int SIZE = 50; 
+    float weight, heightFeet, heightInch;
+    float bmiList[SIZE];
+    string categoryList[SIZE];
+    int ageList[SIZE];
+    string genderList[SIZE];
+
+    int choice, count = 0;
+
+    do {
+        cout << "\n===== BMI HEALTH TRACKER =====" << endl;
+        cout << "1. Enter New BMI Record" << endl;
+        cout << "2. Show All BMI Records" << endl;
+        cout << "3. Exit" << endl;
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        switch (choice) {
+        case 1:
+            if (count < SIZE) {
+
+                cout << "Enter age (years): ";
+                cin >> ageList[count];
+
+                cout << "Enter gender (Male/Female): ";
+                cin >> genderList[count];
+
+                cout << "Enter weight (kg): ";
+                cin >> weight;
+
+                cout << "Enter height (feet): ";
+                cin >> heightFeet;
+
+                cout << "Enter remaining height (inches): ";
+                cin >> heightInch;
+
+                float totalInches = (heightFeet * 12) + heightInch;
+                float heightMeters = totalInches * 0.0254;
+
+                float bmi = calculateBMI(weight, heightMeters);
+                string category = getCategory(bmi, ageList[count], genderList[count]);
+
+                bmiList[count] = bmi;
+                categoryList[count] = category;
+                count++;
+
+                cout << "\nBMI Recorded Successfully!" << endl;
+                cout << "BMI: " << bmi << endl;
+                cout << "Category: " << category << endl;
+            }
+            else {
+                cout << "Storage Full! Cannot add more records." << endl;
+            }
+            break;
+
+        case 2:
+            displayAll(bmiList, categoryList, ageList, genderList, count);
+            break;
+
+        case 3:
+            cout << "Exiting BMI Tracker..." << endl;
+            break;
+
+        default:
+            cout << "Invalid choice! Try again." << endl;
+        }
+
+    } while (choice != 3);
+
+    return 0;
+}
+
+float calculateBMI(float weight, float heightMeters) {
+    return weight / (heightMeters * heightMeters);
+}
+
+string getCategory(float bmi, int age, string gender) {
+
+    if (age < 18) {
+        if (bmi < 18)
+            return "Underweight";
+        else if (bmi < 24)
+            return "Normal";
+        else if (bmi < 29)
+            return "Overweight";
+        else
+            return "Obese";
+    }
+
+    if (bmi < 18.5)
+        return "Underweight";
+    else if (bmi < 25)
+        return "Normal Weight";
+    else if (bmi < 30)
+        return "Overweight";
+    else
+        return "Obese";
+}
+
+void displayAll(float bmiList[], string categoryList[], int ageList[], string genderList[], int count) {
+    if (count == 0) {
+        cout << "\nNo records found!" << endl;
+        return;
+    }
+
+    cout << "\n===== ALL BMI RECORDS =====" << endl;
+
+    for (int i = 0; i < count; i++) {
+        cout << i + 1 << ". BMI: " << bmiList[i]
+             << " | Category: " << categoryList[i]
+             << " | Age: " << ageList[i]
+             << " | Gender: " << genderList[i]
+             << endl;
+    }
+   
+}
